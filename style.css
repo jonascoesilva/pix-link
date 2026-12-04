@@ -50,11 +50,13 @@ html {
 
 body {
   margin: 0;
+  width: 100%;
   min-height: 100vh;
   min-height: 100dvh;
   display: flex;
   flex-direction: column;
   align-items: center;
+  justify-content: center;
   padding:
     max(16px, env(safe-area-inset-top))
     max(16px, env(safe-area-inset-right))
@@ -73,7 +75,6 @@ body {
 .page {
   width: 100%;
   max-width: 430px;
-  margin-block: auto;
 }
 
 /* ------------------------------------------------------------------ */
@@ -83,6 +84,8 @@ body {
 .checkout,
 .error-card {
   width: 100%;
+  max-width: 440px;
+  margin: 0 auto;
   background: var(--surface);
   border: 1px solid rgba(255, 255, 255, 0.75);
   border-radius: var(--radius-card);
@@ -477,8 +480,7 @@ body {
 
 @media (min-width: 1024px) {
   .page {
-    max-width: 440px;
-    margin-inline: auto;
+    max-width: none;
   }
 
   .checkout,
