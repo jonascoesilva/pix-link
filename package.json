@@ -1,0 +1,9 @@
+{
+  "name": "chave-pix-valor-web",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Checkout Pix estatico (client-side) - gerador de BR Code EMV",
+  "scripts": {
+    "test": "node --test"
+  }
+}
