@@ -135,3 +135,7 @@ Dados da seção 2.6.3 para os testes (sem necessidade de consulta externa):
 ## Etapa 1 — Favicon e previews
 
 - Node aprovou 38 testes. O Playwright abriu o checkout local em 360 × 800, renderizou o QR e confirmou o SVG em HTTP 200 e os metadados de preview. Nenhuma requisição respondeu 404.
+
+## Ajuste desktop do checkout
+
+- Playwright confirmou cartão centralizado com 440 px em 1366 × 768 e 328 px em 360 × 800, sem rolagem horizontal, falhas de rede ou erros JavaScript. Node aprovou 38 testes.
