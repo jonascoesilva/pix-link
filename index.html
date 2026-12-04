@@ -6,6 +6,7 @@
   <meta name="theme-color" content="#0f766e">
   <meta name="description" content="Página de pagamento Pix: confira o valor, escaneie o QR Code ou copie o código Pix.">
   <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" href="data:,">
   <title>Pagamento Pix</title>
   <link rel="stylesheet" href="style.css">
 </head>
@@ -59,7 +60,7 @@
       </div>
 
       <div class="actions">
-        <button id="copy-button" class="copy-button" type="button">
+        <button id="copy-button" class="copy-button" type="button" disabled>
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
             <rect x="9" y="9" width="11" height="11" rx="2"></rect>
             <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
@@ -67,6 +68,11 @@
           <span id="copy-button-label">Copiar Código Pix</span>
         </button>
         <p id="copy-status" class="copy-status" role="status" aria-live="polite"></p>
+        <div id="manual-copy" class="manual-copy" hidden>
+          <label class="manual-copy-label" for="pix-payload">Código Pix para copiar manualmente</label>
+          <textarea id="pix-payload" class="manual-copy-field" rows="3" readonly spellcheck="false" autocapitalize="off" autocomplete="off" aria-describedby="manual-copy-hint"></textarea>
+          <p id="manual-copy-hint" class="manual-copy-hint">Toque e segure o código acima, selecione tudo e escolha copiar.</p>
+        </div>
       </div>
 
       <footer class="receipt-footer">
@@ -95,5 +101,10 @@
   <noscript>
     <p class="noscript-warning">Ative o JavaScript no seu navegador para visualizar esta cobrança.</p>
   </noscript>
+
+  <script src="vendor/qrcode-generator.js"></script>
+  <script src="pix-emv.js"></script>
+  <script src="url-parser.js"></script>
+  <script src="app.js"></script>
 </body>
 </html>
