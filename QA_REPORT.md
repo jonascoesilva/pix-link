@@ -153,3 +153,7 @@ Dados da seção 2.6.3 para os testes (sem necessidade de consulta externa):
 
 - Mantive Dynamic Color no Android 12+ com paleta esmeralda de fallback e formas arredondadas nos componentes. Gradle aprovou os 42 testes e o APK foi reinstalado no Galaxy M15.
 - No aparelho, a lixeira identificou a chave fictícia. Cancelar preservou a chave e confirmar removeu apenas essa chave, mantendo a outra entrada.
+
+## Checkout desktop com sombra suave
+
+- Node aprovou 38 testes. Playwright validou o checkout em 1366 × 768 com cartão centralizado de 440 px, sombra desktop e formulário de pagamento inteiro na tela. Em 360 × 800, manteve 328 px e a sombra original, sem falhas de rede ou erros JavaScript.
