@@ -62,7 +62,7 @@
 
 
 
-\- \[ ] \*\*Task 1.4: Integrar lógica da tela, QR Code e Clipboard (`/web/app.js`)\*\*
+\- \[x] \*\*Task 1.4: Integrar lógica da tela, QR Code e Clipboard (`/web/app.js`)\*\*
 
 &#x20; - Conectar `url-parser.js` + `pix-emv.js` ao carregar a página.
 

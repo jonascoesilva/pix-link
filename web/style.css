@@ -202,6 +202,14 @@ body {
   color: #3f5f5a;
 }
 
+/* Estado com o QR Code já renderizado. */
+.qr-box.is-filled {
+  padding: 10px;
+  border-style: solid;
+  border-color: var(--border);
+  background: #ffffff;
+}
+
 /* Área reservada ao QR Code real (canvas/imagem injetado no Task 1.4). */
 .qr-box > canvas,
 .qr-box > img {
@@ -264,6 +272,10 @@ body {
   background: var(--brand-dark);
 }
 
+.copy-button.is-copied {
+  background: var(--brand-dark);
+}
+
 .copy-button:active {
   transform: scale(0.985);
 }
@@ -299,6 +311,49 @@ body {
 
 .copy-status.is-error {
   color: var(--error);
+}
+
+/* Campo de cópia manual: aparece apenas quando as APIs de cópia falham. */
+.manual-copy {
+  margin-top: 14px;
+  text-align: left;
+}
+
+.manual-copy-label {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.manual-copy-field {
+  display: block;
+  width: 100%;
+  min-height: 84px;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: #f6faf9;
+  color: var(--text);
+  font: 600 0.75rem/1.5 ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+  overflow-wrap: anywhere;
+  word-break: break-all;
+  resize: vertical;
+  -webkit-user-select: all;
+  user-select: all;
+}
+
+.manual-copy-field:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.manual-copy-hint {
+  margin: 8px 0 0;
+  font-size: 0.75rem;
+  line-height: 1.5;
+  color: var(--text-muted);
 }
 
 .receipt-footer {

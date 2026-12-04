@@ -52,3 +52,24 @@ Dados da seção 2.6.3 para os testes (sem necessidade de consulta externa):
 - Playwright inspecionou o checkout e o cartão de erro em 360 × 800. Ambos couberam na janela. Em 320 × 700, o checkout manteve apenas rolagem vertical.
 - O contraste medido foi de 5,47:1 no botão e 6,66:1 na área provisória do QR. Botão com 54 px de altura e área de QR de 224 × 224 px.
 - `Tab` foca o botão e `Enter` preserva o fragmento `#p=`.
+
+## Task 1.4 — Primeira revisão
+
+- O Playwright abriu um link de R$ 150,50 e navegou na mesma aba para outro `#p=` de R$ 42,75. A URL mudou e a tela continuou mostrando R$ 150,50 e o recebedor anterior. Ao mudar o hash, revalide e atualize checkout, QR e payload copiado. Ao mudar para um hash inválido ou expirado, limpe os dados anteriores e mostre o erro. Proteja também o feedback contra resultados de cópia que retornem após a troca da cobrança.
+- Com as duas APIs de cópia indisponíveis, a mensagem pede para tocar e segurar o código para copiar manualmente, mas não há código selecionável. Mostre o payload em um campo somente leitura acessível nesse caso, e limpe-o na troca de cobrança. Preserve o sucesso e a tentativa de fallback.
+- `qrcode-generator.js` corresponde byte a byte ao pacote publicado 1.4.4, mas o diretório ainda não contém o texto da licença MIT. Inclua `web/vendor/LICENSE` a partir do arquivo oficial em https://raw.githubusercontent.com/kazuhikoarase/qrcode-generator/master/LICENSE e preserve a biblioteca original.
+- O caminho principal já passou com QR decodificado independentemente e clipboard idêntico ao payload de R$ 150,50. Preserve esse comportamento.
+
+## Task 1.4 — Segunda revisão
+
+- No Playwright, a primeira chamada a `clipboard.writeText` ficou pendente para a cobrança de R$ 150,50. Na mesma aba o hash mudou para R$ 42,75, a segunda cópia passou e o clipboard continha `540542.75`. Rejeitar em seguida a primeira promessa acionou `execCommand` da cobrança antiga, sobrescrevendo o clipboard com `5406150.50`. O código atual protege o feedback depois que o fallback já escreveu.
+- Verifique se o identificador da cópia ainda corresponde à cobrança atual antes de executar o fallback. Preserve o fallback quando a rejeição pertence à cobrança atual. Exercite a rejeição atrasada no teste Node existente.
+
+
+## Task 1.4 — Aprovada
+
+- Node passou nos 38 testes com `node --test web/`.
+- Em 360 × 800, o Playwright abriu um link completo, exibiu recebedor e cidade com acentos e copiou o BR Code de 147 caracteres. O conteúdo começa com `000201`, contém o campo de valor `5406150.50` e termina em `63043950`. O QR exibido foi decodificado pelo ZXing e reproduziu exatamente o mesmo BR Code.
+- O Playwright confirmou o fallback `execCommand`, o campo de cópia manual em caso de falha das duas APIs e a limpeza dos dados ao trocar de link. A rejeição atrasada de uma tentativa da cobrança anterior preservou o clipboard da cobrança atual.
+- Links corrompidos e expirados exibiram o erro e ocultaram a ação de cópia. Links sem cidade ocultam a linha na tela e preenchem o campo 60 com `BRASIL`.
+- A biblioteca local `qrcode-generator` 1.4.4 foi conferida contra o pacote npm original e acompanha a licença MIT oficial.
