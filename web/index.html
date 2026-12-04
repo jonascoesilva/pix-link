@@ -14,7 +14,7 @@
   <meta name="twitter:description" content="Página de pagamento Pix: confira o valor, escaneie o QR Code ou copie o código Pix.">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <title>Pagamento Pix</title>
-  <link rel="stylesheet" href="style.css?v=3">
+  <link rel="stylesheet" href="style.css?v=4">
 </head>
 <body>
   <main id="main" class="page">
@@ -38,6 +38,11 @@
           <span class="amount-label">Valor a pagar</span>
           <p id="amount" class="amount">R$ 0,00</p>
         </div>
+
+        <p id="expiration-badge" class="expiration-badge" hidden>
+          <span>Válido por <strong id="expiration-countdown" role="timer"></strong></span>
+          <span><span aria-hidden="true">•</span> até <time id="expiration-time"></time></span>
+        </p>
 
         <dl class="details">
           <div class="detail">
@@ -102,7 +107,7 @@
           <circle cx="12" cy="16.6" r="0.6" fill="currentColor" stroke="none"></circle>
         </svg>
       </div>
-      <h1 id="error-title" class="error-title">Link inválido</h1>
+      <h1 id="error-title" class="error-title" tabindex="-1">Link inválido</h1>
       <p id="error-message" class="error-message">Não foi possível abrir esta cobrança Pix.</p>
       <p class="error-hint">Confira se o link está completo ou peça um novo link a quem enviou a cobrança.</p>
     </section>
@@ -115,6 +120,6 @@
   <script src="vendor/qrcode-generator.js"></script>
   <script src="pix-emv.js"></script>
   <script src="url-parser.js"></script>
-  <script src="app.js"></script>
+  <script src="app.js?v=4"></script>
 </body>
 </html>

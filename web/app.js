@@ -31,6 +31,8 @@
 
   var state = {
     payload: '',
+    expiresAt: null,
+    expirationTimer: null,
     copyTimer: null,
     copying: false,
     copyRequestId: 0,
@@ -314,7 +316,15 @@
 
   /** Limpa todos os dados visíveis da cobrança anterior. */
   function clearCheckout() {
+    // Invalida feedback de cópia pendente e a validade da cobrança anterior.
+    state.copyRequestId += 1;
+    state.copying = false;
     state.payload = '';
+    state.expiresAt = null;
+    clearTimeout(state.expirationTimer);
+    state.expirationTimer = null;
+    if (els.expirationBadge) els.expirationBadge.hidden = true;
+    resetCopyFeedback();
     hideManualCopy();
     clearQrCode();
 
@@ -325,11 +335,7 @@
 
     if (els.copyButton) {
       els.copyButton.disabled = true;
-      els.copyButton.classList.remove('is-copied');
       els.copyButton.removeAttribute('aria-label');
-    }
-    if (els.copyButtonLabel) {
-      els.copyButtonLabel.textContent = 'Copiar Código Pix';
     }
 
     if (typeof document !== 'undefined') {
@@ -337,8 +343,34 @@
     }
   }
 
+  /** Atualiza a validade com base no relógio, mesmo se a aba ficou suspensa. */
+  function updateExpiration() {
+    if (state.expiresAt === null) return;
+
+    clearTimeout(state.expirationTimer);
+    var remaining = state.expiresAt - Date.now();
+
+    if (remaining <= 0) {
+      clearCheckout();
+      showError('Este link Pix expirou.', 'expired');
+      if (els.errorTitle) els.errorTitle.focus();
+      return;
+    }
+
+    if (els.expirationCountdown) {
+      var totalSeconds = Math.ceil(remaining / 1000);
+      var hours = Math.floor(totalSeconds / 3600);
+      var minutes = String(Math.floor(totalSeconds / 60) % 60).padStart(2, '0');
+      var seconds = String(totalSeconds % 60).padStart(2, '0');
+      els.expirationCountdown.textContent = (hours ? hours + ':' : '') + minutes + ':' + seconds;
+    }
+
+    state.expirationTimer = setTimeout(updateExpiration, remaining % 1000 || 1000);
+  }
+
   /** Executa a cópia do payload e exibe o feedback visual. */
   function handleCopy() {
+    if (state.expiresAt !== null && state.expiresAt <= Date.now()) updateExpiration();
     if (!state.payload || state.copying) return;
 
     var payload = state.payload;
@@ -413,13 +445,11 @@
 
   /**
    * Preenche a tela de checkout com os dados da cobrança.
-   * @param {{k: string, n: string, c: string, v: number}} data
+   * @param {{k: string, n: string, c: string, v: number, exp: number|null}} data
    * @param {string} payload
    */
   function renderCheckout(data, payload) {
     var amount = formatCurrency(data.v);
-
-    clearQrCode();
 
     if (els.amount) els.amount.textContent = amount;
     if (els.receiverName) els.receiverName.textContent = data.n;
@@ -449,6 +479,19 @@
     els.errorView.hidden = true;
 
     document.title = 'Pix ' + amount + ' - ' + data.n;
+
+    state.expiresAt = data.exp;
+    if (state.expiresAt !== null) {
+      if (els.expirationTime && els.expirationBadge) {
+        var deadline = new Date(state.expiresAt);
+        els.expirationTime.dateTime = deadline.toISOString();
+        els.expirationTime.textContent = deadline.toLocaleTimeString('pt-BR', {
+          hour: '2-digit', minute: '2-digit', hourCycle: 'h23'
+        });
+        els.expirationBadge.hidden = false;
+      }
+      updateExpiration();
+    }
   }
 
   /**
@@ -458,15 +501,9 @@
    * @param {string} hash
    */
   function loadCharge(hash) {
-    // Invalida qualquer feedback de cópia ainda pendente da cobrança anterior.
-    state.copyRequestId += 1;
-    state.copying = false;
-    resetCopyFeedback();
-    hideManualCopy();
-    state.payload = '';
+    clearCheckout();
 
     if (!PixURL || typeof PixURL.parseHash !== 'function') {
-      clearCheckout();
       showError('Não foi possível carregar o leitor de links Pix.');
       return;
     }
@@ -474,7 +511,6 @@
     var result = PixURL.parseHash(hash);
 
     if (!result.ok) {
-      clearCheckout();
       showError(result.error, result.reason);
       return;
     }
@@ -484,7 +520,6 @@
     try {
       payload = buildPixPayload(result.data);
     } catch (err) {
-      clearCheckout();
       showError('Não foi possível gerar o código Pix desta cobrança.');
       return;
     }
@@ -516,6 +551,9 @@
       receiverName: document.getElementById('receiver-name'),
       receiverCity: document.getElementById('receiver-city'),
       cityRow: document.getElementById('city-row'),
+      expirationBadge: document.getElementById('expiration-badge'),
+      expirationCountdown: document.getElementById('expiration-countdown'),
+      expirationTime: document.getElementById('expiration-time'),
       qrCode: document.getElementById('qr-code'),
       copyButton: document.getElementById('copy-button'),
       copyButtonLabel: document.getElementById('copy-button-label'),
@@ -540,7 +578,9 @@
 
     if (typeof window.addEventListener === 'function') {
       window.addEventListener('hashchange', handleHashChange);
+      window.addEventListener('pageshow', updateExpiration);
     }
+    document.addEventListener('visibilitychange', updateExpiration);
 
     loadCharge(window.location.hash);
   }
