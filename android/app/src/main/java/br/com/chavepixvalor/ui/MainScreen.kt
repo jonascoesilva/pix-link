@@ -158,11 +158,13 @@ fun MainScreen(
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
             ) {
                 FilterChip(
+                    shape = MaterialTheme.shapes.small,
                     selected = selectedTab == TAB_LINK_RAPIDO,
                     onClick = { selectedTab = TAB_LINK_RAPIDO },
                     label = { Text(text = "Link Rápido") },
                 )
                 FilterChip(
+                    shape = MaterialTheme.shapes.small,
                     selected = selectedTab == TAB_MINHAS_CHAVES,
                     onClick = { selectedTab = TAB_MINHAS_CHAVES },
                     label = { Text(text = "Minhas Chaves") },
@@ -258,6 +260,7 @@ private fun LinkRapidoContent(
                 ) {
                     keys.forEach { key ->
                         FilterChip(
+                            shape = MaterialTheme.shapes.small,
                             selected = false,
                             onClick = { onChaveClicked(key) },
                             label = { Text(key.alias) },
@@ -316,6 +319,7 @@ private fun LinkRapidoContent(
             ) {
                 ExpirationOption.entries.forEach { option ->
                     FilterChip(
+                        shape = MaterialTheme.shapes.small,
                         selected = expiration == option,
                         onClick = { onExpirationChange(option) },
                         label = { Text(option.label) },
@@ -325,6 +329,7 @@ private fun LinkRapidoContent(
         }
 
         Button(
+            shape = MaterialTheme.shapes.large,
             onClick = { form.toPixChargeOrNull()?.let(onGenerateAndShare) },
             enabled = form.canGenerate,
             modifier = Modifier

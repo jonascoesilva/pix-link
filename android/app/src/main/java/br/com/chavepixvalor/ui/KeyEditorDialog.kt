@@ -36,6 +36,7 @@ fun KeyEditorDialog(
 
     AlertDialog(
         onDismissRequest = onDismiss,
+        shape = MaterialTheme.shapes.extraLarge,
         title = { Text(text = if (isEditing) "Editar chave" else "Nova chave") },
         text = {
             Column(
@@ -74,6 +75,7 @@ fun KeyEditorDialog(
         },
         confirmButton = {
             Button(
+                shape = MaterialTheme.shapes.large,
                 onClick = { onSave(PixKey(initialKey?.id ?: 0L, alias, pixKey, name, city)) },
                 enabled = formValid,
             ) {

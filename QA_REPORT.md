@@ -148,3 +148,8 @@ Dados da seção 2.6.3 para os testes (sem necessidade de consulta externa):
 
 - GitHub Pages publica o conteúdo de `web/` a partir da branch derivada `gh-pages`. O deploy foi concluído e o Playwright confirmou os dois tamanhos no endereço público.
 - O APK emitido usa `https://jonascoesilva.github.io/pix-link/`. Validei o host, o caminho e o valor de R$ 50,00 do fragmento da cobrança no compartilhamento nativo.
+
+## Material You e ação de excluir
+
+- Mantive Dynamic Color no Android 12+ com paleta esmeralda de fallback e formas arredondadas nos componentes. Gradle aprovou os 42 testes e o APK foi reinstalado no Galaxy M15.
+- No aparelho, a lixeira identificou a chave fictícia. Cancelar preservou a chave e confirmar removeu apenas essa chave, mantendo a outra entrada.

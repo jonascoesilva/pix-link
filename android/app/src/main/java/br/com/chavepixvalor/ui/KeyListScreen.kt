@@ -8,7 +8,10 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedCard
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -18,7 +21,9 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.dp
+import br.com.chavepixvalor.R
 import br.com.chavepixvalor.data.PixKey
 import br.com.chavepixvalor.data.PixKeyRepository
 
@@ -52,6 +57,7 @@ fun KeyListScreen(
 
         Button(
             onClick = { editingKey = null; showEditor = true },
+            shape = MaterialTheme.shapes.large,
         ) {
             Text(text = "Adicionar")
         }
@@ -65,14 +71,13 @@ fun KeyListScreen(
         } else {
             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 keys.forEach { key ->
-                    Column(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .padding(vertical = 4.dp),
-                        verticalArrangement = Arrangement.spacedBy(8.dp),
+                    OutlinedCard(
+                        modifier = Modifier.fillMaxWidth(),
+                        shape = MaterialTheme.shapes.large,
                     ) {
                         Column(
-                            modifier = Modifier.fillMaxWidth(),
+                            modifier = Modifier.fillMaxWidth().padding(12.dp),
+                            verticalArrangement = Arrangement.spacedBy(4.dp),
                         ) {
                             Text(
                                 text = key.alias,
@@ -83,22 +88,23 @@ fun KeyListScreen(
                                 style = MaterialTheme.typography.bodyMedium,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                             )
-                        }
-                        Row(
-                            modifier = Modifier.padding(horizontal = 4.dp),
-                            verticalAlignment = Alignment.CenterVertically,
-                            horizontalArrangement = Arrangement.spacedBy(8.dp),
-                        ) {
-                            TextButton(onClick = { onKeySelected(key) }) {
-                                Text(text = "Selecionar")
-                            }
-                            TextButton(
-                                onClick = { editingKey = key; showEditor = true },
+                            Row(
+                                verticalAlignment = Alignment.CenterVertically,
+                                horizontalArrangement = Arrangement.spacedBy(4.dp),
                             ) {
-                                Text(text = "\u270E")
-                            }
-                            TextButton(onClick = { deleteConfirmation = key }) {
-                                Text(text = "Excluir")
+                                TextButton(onClick = { onKeySelected(key) }) {
+                                    Text(text = "Selecionar")
+                                }
+                                TextButton(onClick = { editingKey = key; showEditor = true }) {
+                                    Text(text = "Editar")
+                                }
+                                IconButton(onClick = { deleteConfirmation = key }) {
+                                    Icon(
+                                        painter = painterResource(R.drawable.ic_delete_outline_24),
+                                        contentDescription = "Excluir chave ${key.alias}",
+                                        tint = MaterialTheme.colorScheme.error,
+                                    )
+                                }
                             }
                         }
                     }
@@ -109,6 +115,7 @@ fun KeyListScreen(
         deleteConfirmation?.let { key ->
             AlertDialog(
                 onDismissRequest = { deleteConfirmation = null },
+                shape = MaterialTheme.shapes.extraLarge,
                 title = { Text(text = "Excluir chave") },
                 text = {
                     Text(
@@ -117,6 +124,7 @@ fun KeyListScreen(
                 },
                 confirmButton = {
                     Button(
+                        shape = MaterialTheme.shapes.large,
                         onClick = {
                             repository.delete(key.id)
                             refresh()
