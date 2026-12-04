@@ -160,6 +160,21 @@ body {
   overflow-wrap: anywhere;
 }
 
+.expiration-badge {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 2px 6px;
+  max-width: 100%;
+  margin: 12px 0 0;
+  padding: 6px 11px;
+  border-radius: 12px;
+  background: var(--brand-soft);
+  color: var(--brand-dark);
+  font-size: 0.8125rem;
+  line-height: 1.5;
+  font-variant-numeric: tabular-nums;
+}
+
 .details {
   margin: 22px 0 0;
   padding: 18px 0 0;
