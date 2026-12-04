@@ -118,7 +118,7 @@
 
 
 
-\- \[ ] \*\*Task 2.4: Implementar compartilhamento nativo Android (`Intent.ACTION\_SEND`)\*\*
+\- \[x] \*\*Task 2.4: Implementar compartilhamento nativo Android (`Intent.ACTION\_SEND`)\*\*
 
 &#x20; - Ao clicar no botão principal, gerar o link e disparar `Intent.createChooser` com texto formatado (ex: \*"Olá! Segue o link para pagamento Pix no valor de R$ 50,00: https://..."\*).
 

@@ -114,3 +114,12 @@ Dados da seção 2.6.3 para os testes (sem necessidade de consulta externa):
 - `testDebugUnitTest assembleDebug` terminou com `BUILD SUCCESSFUL`. Reexecutei os 30 testes JUnit, todos aprovados.
 - Os testes cobrem máscara em centavos, colagem de BRL, posições do cursor, limite monetário e bloqueio para chave vazia ou malformada e valor vazio, zerado ou inválido.
 - A revisão confirmou que o formulário restaura e salva automaticamente chave, nome e cidade em `SharedPreferences`. O valor usa estado do formulário e as quatro opções de validade mapeiam para nulo, 15, 60 e 1440 minutos.
+
+
+## Task 2.4 — Aprovada
+
+- `testDebugUnitTest assembleDebug --rerun-tasks` terminou com `BUILD SUCCESSFUL`, 41 tarefas Gradle executadas e 34 testes JUnit aprovados, sem falhas ou skips. Os 38 testes Node da Fase 1 também passaram.
+- A revisão confirmou que o botão entrega a cobrança válida ao gerador e inicia `Intent.createChooser` com `ACTION_SEND`, `text/plain` e a mensagem no `EXTRA_TEXT`. A validação do chooser foi por inspeção do código e build, sem disparar compartilhamento em um dispositivo.
+- A execução independente das classes Kotlin compiladas, com encoder JVM, produziu mensagens para R$ 0,01, R$ 50,00, R$ 1.234,56 e R$ 9.999.999.999,99. O parser web confirmou o mesmo valor exibido, os dados com acentos e a validade absoluta de uma hora em todos os links.
+- O APK `android/app/build/outputs/apk/debug/app-debug.apk` passou no `apksigner verify`. O manifesto empacotado identifica `br.com.chavepixvalor`, API mínima 24, alvo 35 e `MainActivity` como entrada.
+- `BASE_CHECKOUT_URL` mantém o placeholder solicitado. A URL pública do checkout deve ser configurada antes de distribuir links reais.
