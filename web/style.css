@@ -44,37 +44,41 @@
   display: none !important;
 }
 
+html,
+body {
+  width: 100%;
+  min-height: 100vh;
+  margin: 0;
+  padding: 0;
+}
+
 html {
   -webkit-text-size-adjust: 100%;
+  background:
+    radial-gradient(circle at 12% 0%, #d7ece7 0, transparent 46%),
+    radial-gradient(circle at 92% 100%, #dde9f3 0, transparent 52%),
+    var(--bg);
 }
 
 body {
-  margin: 0;
-  width: 100%;
-  min-height: 100vh;
   min-height: 100dvh;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  padding:
-    max(16px, env(safe-area-inset-top))
-    max(16px, env(safe-area-inset-right))
-    max(16px, env(safe-area-inset-bottom))
-    max(16px, env(safe-area-inset-left));
   font-family: var(--font);
   color: var(--text);
-  background:
-    radial-gradient(circle at 12% 0%, #d7ece7 0, transparent 46%),
-    radial-gradient(circle at 92% 100%, #dde9f3 0, transparent 52%),
-    var(--bg);
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
 }
 
 .page {
   width: 100%;
-  max-width: 430px;
+  padding:
+    max(16px, env(safe-area-inset-top))
+    max(16px, env(safe-area-inset-right))
+    max(16px, env(safe-area-inset-bottom))
+    max(16px, env(safe-area-inset-left));
 }
 
 /* ------------------------------------------------------------------ */
@@ -84,7 +88,7 @@ body {
 .checkout,
 .error-card {
   width: 100%;
-  max-width: 440px;
+  max-width: 430px;
   margin: 0 auto;
   background: var(--surface);
   border: 1px solid rgba(255, 255, 255, 0.75);
@@ -455,7 +459,7 @@ body {
   }
 
   .qr-box {
-    width: 236px;
+    width: min(100%, 236px);
   }
 }
 
@@ -478,11 +482,7 @@ body {
   }
 }
 
-@media (min-width: 1024px) {
-  .page {
-    max-width: none;
-  }
-
+@media (min-width: 768px) {
   .checkout,
   .error-card {
     box-shadow:
@@ -491,11 +491,25 @@ body {
   }
 
   .checkout {
-    padding-block: 18px;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    column-gap: 32px;
+    max-width: 760px;
+    padding: 32px;
   }
 
-  .qr-box {
-    width: 224px;
+  .checkout-payment {
+    min-width: 0;
+    padding-inline-start: 32px;
+    border-inline-start: 1px solid var(--border);
+  }
+
+  .qr-section {
+    margin-top: 0;
+  }
+
+  .receipt-footer {
+    grid-column: 1 / -1;
   }
 }
 
