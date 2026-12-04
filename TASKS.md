@@ -84,7 +84,7 @@
 
 
 
-\- \[ ] \*\*Task 2.1: Configurar estrutura base do projeto Android (`/android`)\*\*
+\- \[x] \*\*Task 2.1: Configurar estrutura base do projeto Android (`/android`)\*\*
 
 &#x20; - Inicializar projeto Gradle com Kotlin e Jetpack Compose (Material 3).
 

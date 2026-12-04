@@ -73,3 +73,12 @@ Dados da seção 2.6.3 para os testes (sem necessidade de consulta externa):
 - O Playwright confirmou o fallback `execCommand`, o campo de cópia manual em caso de falha das duas APIs e a limpeza dos dados ao trocar de link. A rejeição atrasada de uma tentativa da cobrança anterior preservou o clipboard da cobrança atual.
 - Links corrompidos e expirados exibiram o erro e ocultaram a ação de cópia. Links sem cidade ocultam a linha na tela e preenchem o campo 60 com `BRASIL`.
 - A biblioteca local `qrcode-generator` 1.4.4 foi conferida contra o pacote npm original e acompanha a licença MIT oficial.
+
+
+# Relatório de QA — Fase 2
+
+## Task 2.1 — Aprovada
+
+- No Windows, `./gradlew.bat testDebugUnitTest assembleDebug --console=plain` terminou com `BUILD SUCCESSFUL`. O módulo inicial ainda não contém fontes de teste, e `testDebugUnitTest` retornou `NO-SOURCE`.
+- APK de debug montado com JDK 17, SDK 35, AGP 8.7.3 e wrapper Gradle 8.9. Os hashes SHA-256 da distribuição e do JAR do wrapper conferem com os publicados pelo Gradle.
+- Projeto Kotlin e Compose Material 3 com `BASE_CHECKOUT_URL` definida como `https://github.io`, conforme o placeholder da tarefa. Configuração local do SDK excluída do Git.
