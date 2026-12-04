@@ -143,3 +143,8 @@ Dados da seção 2.6.3 para os testes (sem necessidade de consulta externa):
 ## Evoluções Android e QA no Galaxy M15
 
 - Gradle aprovou os 42 testes JVM e montou o APK instalado via ADB. No aparelho, cadastrei a chave fictícia, preenchi o Link Rápido pelo chip e conferi uma cobrança de R$ 50,00. Testei cancelar e confirmar a exclusão da chave fictícia, preservando a chave existente, e alternar claro → escuro → claro.
+
+## Publicação do Pix Link
+
+- GitHub Pages publica o conteúdo de `web/` a partir da branch derivada `gh-pages`. O deploy foi concluído e o Playwright confirmou os dois tamanhos no endereço público.
+- O APK emitido usa `https://jonascoesilva.github.io/pix-link/`. Validei o host, o caminho e o valor de R$ 50,00 do fragmento da cobrança no compartilhamento nativo.
