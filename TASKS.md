@@ -94,7 +94,7 @@
 
 
 
-\- \[ ] \*\*Task 2.2: Criar lógica de codificação e geração do Link (`/android/.../domain/LinkGeneratorUseCase.kt`)\*\*
+\- \[x] \*\*Task 2.2: Criar lógica de codificação e geração do Link (`/android/.../domain/LinkGeneratorUseCase.kt`)\*\*
 
 &#x20; - Criar data class `PixCharge(val key: String, val name: String, val city: String, val amount: Double, val expirationMinutes: Int?)`.
 

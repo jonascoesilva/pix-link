@@ -82,3 +82,21 @@ Dados da seção 2.6.3 para os testes (sem necessidade de consulta externa):
 - No Windows, `./gradlew.bat testDebugUnitTest assembleDebug --console=plain` terminou com `BUILD SUCCESSFUL`. O módulo inicial ainda não contém fontes de teste, e `testDebugUnitTest` retornou `NO-SOURCE`.
 - APK de debug montado com JDK 17, SDK 35, AGP 8.7.3 e wrapper Gradle 8.9. Os hashes SHA-256 da distribuição e do JAR do wrapper conferem com os publicados pelo Gradle.
 - Projeto Kotlin e Compose Material 3 com `BASE_CHECKOUT_URL` definida como `https://github.io`, conforme o placeholder da tarefa. Configuração local do SDK excluída do Git.
+
+## Task 2.2 — Primeira revisão
+
+- `testDebugUnitTest assembleDebug` passou com 7 testes, mas o teste de interoperabilidade compara vetores fixos. O critério pede validar o resultado Kotlin usando o parser real da Fase 1. No JUnit, passe a URL recém-gerada ao Node via `ProcessBuilder`, chame `parseHash` de `web/url-parser.js` e valide campos, acentos e validade com relógio fixo. Use caminho relativo ao projeto, sem depender deste computador.
+- O Android usa um codificador Base64 manual. A tarefa especifica `android.util.Base64` com `URL_SAFE or NO_WRAP or NO_PADDING`. Use a API nativa em produção e, se precisar testar em JVM pura, injete um encoder de teste baseado em `java.util.Base64`, sem adicionar Robolectric.
+- A execução da classe Kotlin compilada seguida do parser web aceitou R$ 150,50, mas o gerador também retornou links para `0.0`, `0.001`, `-1.0` e `10000000000.0`. O parser retornou erro `field: v` nos quatro casos. Recuse quantias inválidas antes de gerar o link, inclusive frações de centavo, sem alterar valores válidos. Uma validade explícita deve ser positiva para evitar criar link expirado no ato. Adicione regressões diretas.
+
+## Task 2.2 — Segunda revisão
+
+- A primeira execução da revisão teve 2 falhas JUnit `expected:<true> but was:<false>` porque `parseHash` recebeu a URL completa. A extração do fragmento corrigiu o resultado, mas o teste agora contém um parser JSON próprio e escaping de JavaScript desnecessários.
+- Mantenha a chamada real ao parser e os mesmos casos, mas use um script Node fixo via `node -e` com asserções nativas `node:assert/strict`. Passe URL, relógio e campos esperados como argumentos separados do `ProcessBuilder`, extraia `new URL(url).hash` no script e deixe o JUnit validar a saída do processo. Retire o parser JSON e a interpolação da URL no código JavaScript. Preserve os testes de entrada inválida.
+
+
+## Task 2.2 — Aprovada
+
+- `testDebugUnitTest assembleDebug` terminou com `BUILD SUCCESSFUL`. Reexecutei os 9 testes JUnit, todos aprovados.
+- Os testes passam links gerados pelo caso de uso Kotlin ao Node, que chama o parser real da Fase 1 e confere o valor, os campos com acentos e a expiração absoluta em milissegundos. Sem validade, o Kotlin omite `exp`.
+- O app usa `android.util.Base64` com `URL_SAFE`, `NO_WRAP` e `NO_PADDING`. Os testes JVM usam o encoder equivalente do JDK. O gerador rejeita valores zerados, negativos, acima do limite e com fração de centavo antes de montar o link.
