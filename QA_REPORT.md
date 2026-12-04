@@ -129,3 +129,9 @@ Dados da seção 2.6.3 para os testes (sem necessidade de consulta externa):
 - `testDebugUnitTest assembleDebug` terminou com `BUILD SUCCESSFUL` e 34 testes JUnit aprovados.
 - Reinstalei o APK de debug no Galaxy M15 por ADB. A captura em tema escuro mostrou relógio e ícones claros sobre o fundo escuro, com o formulário inteiramente visível.
 - No seletor nativo, o link da cobrança fictícia de R$ 50,00 começou com `https://SEU-USUARIO.github.io/pix-link/#p=`. O parser web decodificou o valor e a chave de teste.
+
+# Evoluções do checkout e do app
+
+## Etapa 1 — Favicon e previews
+
+- Node aprovou 38 testes. O Playwright abriu o checkout local em 360 × 800, renderizou o QR e confirmou o SVG em HTTP 200 e os metadados de preview. Nenhuma requisição respondeu 404.
