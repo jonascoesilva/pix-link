@@ -475,6 +475,13 @@ body {
   }
 }
 
+@media (min-width: 1024px) {
+  .page {
+    max-width: 440px;
+    margin-inline: auto;
+  }
+}
+
 @media (prefers-reduced-motion: no-preference) {
   .checkout,
   .error-card {
