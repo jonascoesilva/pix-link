@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0f766e">
+  <meta name="description" content="Página de pagamento Pix: confira o valor, escaneie o QR Code ou copie o código Pix.">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Pagamento Pix</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main id="main" class="page">
+    <section id="checkout-view" class="checkout" aria-labelledby="checkout-title">
+      <header class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" focusable="false">
+            <rect x="2.5" y="2.5" width="19" height="19" rx="6"></rect>
+            <path d="M12 6.4 17.6 12 12 17.6 6.4 12 12 6.4Z"></path>
+            <path d="M12 9.6 14.4 12 12 14.4 9.6 12 12 9.6Z" fill="currentColor" stroke="none"></path>
+          </svg>
+        </span>
+        <div class="brand-text">
+          <h1 id="checkout-title" class="brand-title">Pagamento Pix</h1>
+          <span class="brand-subtitle">Cobrança por link</span>
+        </div>
+      </header>
+
+      <div class="amount-block">
+        <span class="amount-label">Valor a pagar</span>
+        <p id="amount" class="amount">R$ 0,00</p>
+      </div>
+
+      <dl class="details">
+        <div class="detail">
+          <dt class="detail-label">Recebedor</dt>
+          <dd id="receiver-name" class="detail-value">—</dd>
+        </div>
+        <div class="detail" id="city-row">
+          <dt class="detail-label">Cidade</dt>
+          <dd id="receiver-city" class="detail-value">—</dd>
+        </div>
+      </dl>
+
+      <div class="qr-section">
+        <div id="qr-code" class="qr-box" role="img" aria-label="QR Code para pagamento Pix">
+          <span class="qr-placeholder">
+            <svg class="qr-icon" width="52" height="52" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+              <rect x="6" y="6" width="13" height="13" rx="2.5"></rect>
+              <rect x="29" y="6" width="13" height="13" rx="2.5"></rect>
+              <rect x="6" y="29" width="13" height="13" rx="2.5"></rect>
+              <path d="M29 29h5v5h-5Z"></path>
+              <path d="M38 29h4M38 33v4M29 38h4M38 42h4"></path>
+            </svg>
+            <span>QR Code</span>
+          </span>
+        </div>
+        <p class="qr-caption">Aponte a câmera do seu banco para o QR Code</p>
+      </div>
+
+      <div class="actions">
+        <button id="copy-button" class="copy-button" type="button">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+            <rect x="9" y="9" width="11" height="11" rx="2"></rect>
+            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+          </svg>
+          <span id="copy-button-label">Copiar Código Pix</span>
+        </button>
+        <p id="copy-status" class="copy-status" role="status" aria-live="polite"></p>
+      </div>
+
+      <footer class="receipt-footer">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+          <rect x="4" y="11" width="16" height="10" rx="2"></rect>
+          <path d="M8 11V7a4 4 0 0 1 8 0v4"></path>
+        </svg>
+        <span>Confira os dados no seu banco antes de confirmar o pagamento.</span>
+      </footer>
+    </section>
+
+    <section id="error-view" class="error-card" aria-labelledby="error-title" hidden>
+      <div class="error-icon" aria-hidden="true">
+        <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+          <circle cx="12" cy="12" r="9"></circle>
+          <path d="M12 7.5v5.5"></path>
+          <circle cx="12" cy="16.6" r="0.6" fill="currentColor" stroke="none"></circle>
+        </svg>
+      </div>
+      <h1 id="error-title" class="error-title">Link inválido</h1>
+      <p id="error-message" class="error-message">Não foi possível abrir esta cobrança Pix.</p>
+      <p class="error-hint">Confira se o link está completo ou peça um novo link a quem enviou a cobrança.</p>
+    </section>
+  </main>
+
+  <noscript>
+    <p class="noscript-warning">Ative o JavaScript no seu navegador para visualizar esta cobrança.</p>
+  </noscript>
+</body>
+</html>

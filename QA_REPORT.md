@@ -39,3 +39,16 @@ Dados da seção 2.6.3 para os testes (sem necessidade de consulta externa):
 - Node passou nos 33 testes, com regressões de tipo, integridade da chave e expiração.
 - Playwright (360 × 800) leu o hash da URL e confirmou a decodificação UTF-8, a rejeição do hash corrompido ou expirado, a sanitização da marcação no nome e a rejeição da chave malformada.
 - O parser aceita `exp` como instante absoluto em segundos Unix, milissegundos Unix ou data em formato ISO. Campo ausente ou nulo indica link sem expiração.
+
+## Task 1.3 — Primeira revisão
+
+- Com `index.html#p=<dados-válidos>` aberto em 360 × 800, `Tab` foca “Ir para o conteúdo” e `Enter` troca o fragmento para `#main`. A URL perde os dados da cobrança.
+- Pode remover o atalho e seu CSS, pois o `main` é o primeiro bloco e não há cabeçalho ou navegação para pular. Preserve os estilos de foco do botão. O contraste final do QR provisório é 4,91:1 e o botão tem 5,47:1.
+
+
+## Task 1.3 — Aprovada
+
+- Node passou nos 33 testes existentes.
+- Playwright inspecionou o checkout e o cartão de erro em 360 × 800. Ambos couberam na janela. Em 320 × 700, o checkout manteve apenas rolagem vertical.
+- O contraste medido foi de 5,47:1 no botão e 6,66:1 na área provisória do QR. Botão com 54 px de altura e área de QR de 224 × 224 px.
+- `Tab` foca o botão e `Enter` preserva o fragmento `#p=`.

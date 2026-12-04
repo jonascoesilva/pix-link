@@ -50,7 +50,7 @@
 
 
 
-\- \[ ] \*\*Task 1.3: Construir a interface Mobile-First de Checkout (`/web/index.html` e `/web/style.css`)\*\*
+\- \[x] \*\*Task 1.3: Construir a interface Mobile-First de Checkout (`/web/index.html` e `/web/style.css`)\*\*
 
 &#x20; - Layout limpo, centralizado, responsivo para celulares (estilo comprovante bancário moderno).
 
