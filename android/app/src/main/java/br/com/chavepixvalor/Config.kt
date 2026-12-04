@@ -3,7 +3,8 @@ package br.com.chavepixvalor
 /**
  * URL pública da página de checkout web.
  *
- * Placeholder até a publicação do GitHub Pages; a Task 2.2 usará esta
- * constante como base do link gerado pelo app.
+ * Base do link gerado pelo app. O payload da cobrança é anexado como
+ * fragmento `#p=<BASE64URL>`, por exemplo:
+ * `https://SEU-USUARIO.github.io/pix-link/#p=<BASE64URL>`.
  */
-const val BASE_CHECKOUT_URL = "https://github.io"
+const val BASE_CHECKOUT_URL = "https://SEU-USUARIO.github.io/pix-link/"

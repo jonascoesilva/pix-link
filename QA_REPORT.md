@@ -123,3 +123,9 @@ Dados da seção 2.6.3 para os testes (sem necessidade de consulta externa):
 - A execução independente das classes Kotlin compiladas, com encoder JVM, produziu mensagens para R$ 0,01, R$ 50,00, R$ 1.234,56 e R$ 9.999.999.999,99. O parser web confirmou o mesmo valor exibido, os dados com acentos e a validade absoluta de uma hora em todos os links.
 - O APK `android/app/build/outputs/apk/debug/app-debug.apk` passou no `apksigner verify`. O manifesto empacotado identifica `br.com.chavepixvalor`, API mínima 24, alvo 35 e `MainActivity` como entrada.
 - `BASE_CHECKOUT_URL` mantém o placeholder solicitado. A URL pública do checkout deve ser configurada antes de distribuir links reais.
+
+## Melhorias finais do Android — Aprovadas
+
+- `testDebugUnitTest assembleDebug` terminou com `BUILD SUCCESSFUL` e 34 testes JUnit aprovados.
+- Reinstalei o APK de debug no Galaxy M15 por ADB. A captura em tema escuro mostrou relógio e ícones claros sobre o fundo escuro, com o formulário inteiramente visível.
+- No seletor nativo, o link da cobrança fictícia de R$ 50,00 começou com `https://SEU-USUARIO.github.io/pix-link/#p=`. O parser web decodificou o valor e a chave de teste.

@@ -27,7 +27,7 @@ data class PixCharge(
  * URL-Safe sem padding, no mesmo formato lido por `web/url-parser.js`:
  *
  * ```
- * https://github.io#p=<BASE64URL>
+ * https://SEU-USUARIO.github.io/pix-link/#p=<BASE64URL>
  * ```
  *
  * O campo `exp` é um instante absoluto em milissegundos Unix (agora +

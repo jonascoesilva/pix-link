@@ -1,5 +1,6 @@
 package br.com.chavepixvalor.domain
 
+import br.com.chavepixvalor.BASE_CHECKOUT_URL
 import java.nio.charset.StandardCharsets
 import java.nio.file.Files
 import java.nio.file.Path
@@ -99,7 +100,7 @@ class LinkGeneratorUseCaseTest {
         val url = useCase.generate(charge)
         val encoded = url.substringAfter("#p=")
 
-        assertTrue(url.startsWith("https://github.io#p="))
+        assertTrue(url.startsWith("$BASE_CHECKOUT_URL#p="))
         assertTrue(encoded.matches(Regex("^[A-Za-z0-9_-]+$")))
         assertFalse(encoded.contains('='))
 
