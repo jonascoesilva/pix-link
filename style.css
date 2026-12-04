@@ -1,0 +1,449 @@
+/*
+ * style.css
+ * Interface mobile-first do checkout Pix (comprovante bancário moderno).
+ *
+ * Estrutura:
+ *   - tokens e base
+ *   - card de checkout (marca, valor, detalhes, QR Code, ações, rodapé)
+ *   - estado de erro
+ *   - responsividade e acessibilidade
+ */
+
+:root {
+  color-scheme: light;
+
+  --bg: #e9eff2;
+  --surface: #ffffff;
+  --text: #14202b;
+  --text-muted: #52616f;
+  --brand: #0f766e;
+  --brand-dark: #0b5f58;
+  --brand-soft: #e6f4f1;
+  --border: #e2e8ed;
+  --error: #b42318;
+  --error-soft: #fef3f2;
+  --focus: #0b5f58;
+
+  --shadow:
+    0 24px 60px -24px rgba(16, 49, 58, 0.35),
+    0 2px 8px rgba(16, 49, 58, 0.06);
+
+  --radius-card: 28px;
+  --radius-button: 16px;
+
+  --font: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding:
+    max(16px, env(safe-area-inset-top))
+    max(16px, env(safe-area-inset-right))
+    max(16px, env(safe-area-inset-bottom))
+    max(16px, env(safe-area-inset-left));
+  font-family: var(--font);
+  color: var(--text);
+  background:
+    radial-gradient(circle at 12% 0%, #d7ece7 0, transparent 46%),
+    radial-gradient(circle at 92% 100%, #dde9f3 0, transparent 52%),
+    var(--bg);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+.page {
+  width: 100%;
+  max-width: 430px;
+  margin-block: auto;
+}
+
+/* ------------------------------------------------------------------ */
+/* Checkout                                                            */
+/* ------------------------------------------------------------------ */
+
+.checkout,
+.error-card {
+  width: 100%;
+  background: var(--surface);
+  border: 1px solid rgba(255, 255, 255, 0.75);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow);
+}
+
+.checkout {
+  padding: 24px 22px calc(24px + env(safe-area-inset-bottom));
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.brand-mark {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 13px;
+  background: var(--brand-soft);
+  color: var(--brand);
+}
+
+.brand-text {
+  min-width: 0;
+}
+
+.brand-title {
+  margin: 0;
+  font-size: 1.0625rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  line-height: 1.25;
+}
+
+.brand-subtitle {
+  display: block;
+  margin-top: 2px;
+  font-size: 0.8125rem;
+  color: var(--text-muted);
+  line-height: 1.3;
+}
+
+.amount-block {
+  margin-top: 26px;
+}
+
+.amount-label {
+  display: block;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.amount {
+  margin: 6px 0 0;
+  font-size: clamp(2.125rem, 10vw, 2.75rem);
+  font-weight: 800;
+  letter-spacing: -0.035em;
+  line-height: 1.05;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+
+.details {
+  margin: 22px 0 0;
+  padding: 18px 0 0;
+  border-top: 1px dashed var(--border);
+  display: grid;
+  gap: 14px;
+}
+
+.detail {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  margin: 0;
+}
+
+.detail-label {
+  flex: none;
+  font-size: 0.875rem;
+  color: var(--text-muted);
+}
+
+.detail-value {
+  margin: 0;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+
+.qr-section {
+  margin-top: 22px;
+  text-align: center;
+}
+
+.qr-box {
+  width: min(100%, 224px);
+  aspect-ratio: 1 / 1;
+  margin: 0 auto;
+  padding: 14px;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  border: 1.5px dashed #8fa9a3;
+  border-radius: 22px;
+  background: #f6faf9;
+  color: #3f5f5a;
+}
+
+/* Área reservada ao QR Code real (canvas/imagem injetado no Task 1.4). */
+.qr-box > canvas,
+.qr-box > img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: 100%;
+  border-radius: 10px;
+}
+
+.qr-placeholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.qr-caption {
+  max-width: 26ch;
+  margin: 12px auto 0;
+  font-size: 0.8125rem;
+  line-height: 1.5;
+  color: var(--text-muted);
+}
+
+.actions {
+  margin-top: 22px;
+}
+
+.copy-button {
+  width: 100%;
+  min-height: 54px;
+  padding: 14px 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  border: 0;
+  border-radius: var(--radius-button);
+  background: var(--brand);
+  color: #ffffff;
+  font: inherit;
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.2;
+  cursor: pointer;
+  box-shadow: 0 12px 26px -14px rgba(15, 118, 110, 0.9);
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    background-color 0.18s ease,
+    transform 0.12s ease,
+    box-shadow 0.18s ease;
+}
+
+.copy-button:hover {
+  background: var(--brand-dark);
+}
+
+.copy-button:active {
+  transform: scale(0.985);
+}
+
+.copy-button:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+}
+
+.copy-button[disabled] {
+  opacity: 0.6;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+.copy-button svg {
+  flex: none;
+}
+
+.copy-status {
+  min-height: 1.4rem;
+  margin: 10px 0 0;
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1.4;
+  text-align: center;
+  color: var(--brand);
+}
+
+.copy-status:empty {
+  visibility: hidden;
+}
+
+.copy-status.is-error {
+  color: var(--error);
+}
+
+.receipt-footer {
+  margin-top: 18px;
+  padding-top: 16px;
+  border-top: 1px dashed var(--border);
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-size: 0.75rem;
+  line-height: 1.5;
+  color: var(--text-muted);
+}
+
+.receipt-footer svg {
+  flex: none;
+  margin-top: 1px;
+}
+
+/* ------------------------------------------------------------------ */
+/* Estado de erro                                                      */
+/* ------------------------------------------------------------------ */
+
+.error-card {
+  padding: 40px 24px calc(36px + env(safe-area-inset-bottom));
+  text-align: center;
+}
+
+.error-icon {
+  width: 64px;
+  height: 64px;
+  margin: 0 auto 20px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--error-soft);
+  color: var(--error);
+}
+
+.error-title {
+  margin: 0;
+  font-size: 1.4rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+}
+
+.error-message {
+  margin: 12px 0 0;
+  font-size: 1rem;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+
+.error-hint {
+  margin: 14px 0 0;
+  font-size: 0.875rem;
+  line-height: 1.6;
+  color: var(--text-muted);
+}
+
+/* ------------------------------------------------------------------ */
+/* Sem JavaScript                                                      */
+/* ------------------------------------------------------------------ */
+
+.noscript-warning {
+  width: 100%;
+  max-width: 430px;
+  margin: 16px auto 0;
+  padding: 14px 16px;
+  border: 1px solid #efd18b;
+  border-radius: 14px;
+  background: #fffaeb;
+  color: #6b4a00;
+  font-size: 0.875rem;
+  line-height: 1.5;
+  text-align: center;
+}
+
+/* ------------------------------------------------------------------ */
+/* Responsividade e acessibilidade                                     */
+/* ------------------------------------------------------------------ */
+
+@media (min-width: 420px) {
+  .checkout {
+    padding: 30px 28px calc(28px + env(safe-area-inset-bottom));
+  }
+
+  .brand-mark {
+    width: 46px;
+    height: 46px;
+  }
+
+  .amount-block {
+    margin-top: 30px;
+  }
+
+  .qr-box {
+    width: 236px;
+  }
+}
+
+@media (max-width: 359px) {
+  .checkout {
+    padding-inline: 18px;
+  }
+
+  .amount {
+    font-size: 2rem;
+  }
+
+  .detail {
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .detail-value {
+    text-align: left;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .checkout,
+  .error-card {
+    animation: card-in 0.45s cubic-bezier(0.2, 0.7, 0.3, 1) both;
+  }
+
+  @keyframes card-in {
+    from {
+      opacity: 0;
+      transform: translateY(12px);
+    }
+
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .copy-button,
+  .checkout,
+  .error-card {
+    transition: none;
+    animation: none;
+  }
+}
