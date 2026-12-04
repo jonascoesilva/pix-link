@@ -100,3 +100,17 @@ Dados da seção 2.6.3 para os testes (sem necessidade de consulta externa):
 - `testDebugUnitTest assembleDebug` terminou com `BUILD SUCCESSFUL`. Reexecutei os 9 testes JUnit, todos aprovados.
 - Os testes passam links gerados pelo caso de uso Kotlin ao Node, que chama o parser real da Fase 1 e confere o valor, os campos com acentos e a expiração absoluta em milissegundos. Sem validade, o Kotlin omite `exp`.
 - O app usa `android.util.Base64` com `URL_SAFE`, `NO_WRAP` e `NO_PADDING`. Os testes JVM usam o encoder equivalente do JDK. O gerador rejeita valores zerados, negativos, acima do limite e com fração de centavo antes de montar o link.
+
+## Task 2.3 — Primeira revisão
+
+- O Gradle passou com 20 testes, mas o teste de 12 dígitos confirma um erro de comportamento. `CurrencyMask.format("1234567890123")` retorna `1.234.567.890,12`. `CurrencyMask.toCents("-1,00")` retorna `100`, e `CurrencyMask.toCents("12a3")` retorna `123`. Recuse entrada monetária malformada, negativa ou acima do limite, sem convertê-la em outra quantia. O botão deve ficar desabilitado enquanto houver uma entrada rejeitada. Preserve a digitação em centavos e a colagem de BRL bem formado, como `R$ 1.234,56`.
+- O `OutlinedTextField` usa o valor já formatado como estado editável e reaplica a máscara a cada digitação, sem mapear a posição do cursor. Use estado de dígitos e `VisualTransformation` com mapeamento de offsets ou uma abordagem equivalente que preserve inserção e exclusão ao redor de vírgula e separadores. Cubra limite, colagem e mapeamento em testes JVM.
+- `ChargeFormData` aceita `pixKey = "chave com espaço"` ou `"a".repeat(78)`, e o parser web rejeita as duas. Valide a estrutura mínima da chave com as mesmas regras do parser web, mantendo a chave íntegra após remover apenas espaços nas extremidades.
+- Preserve persistência de chave, nome e cidade e as quatro opções de validade.
+
+
+## Task 2.3 — Aprovada
+
+- `testDebugUnitTest assembleDebug` terminou com `BUILD SUCCESSFUL`. Reexecutei os 30 testes JUnit, todos aprovados.
+- Os testes cobrem máscara em centavos, colagem de BRL, posições do cursor, limite monetário e bloqueio para chave vazia ou malformada e valor vazio, zerado ou inválido.
+- A revisão confirmou que o formulário restaura e salva automaticamente chave, nome e cidade em `SharedPreferences`. O valor usa estado do formulário e as quatro opções de validade mapeiam para nulo, 15, 60 e 1440 minutos.

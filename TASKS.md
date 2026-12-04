@@ -106,7 +106,7 @@
 
 
 
-\- \[ ] \*\*Task 2.3: Construir tela principal e persistência local (`/android/.../ui/MainScreen.kt`)\*\*
+\- \[x] \*\*Task 2.3: Construir tela principal e persistência local (`/android/.../ui/MainScreen.kt`)\*\*
 
 &#x20; - Salvar automaticamente Chave Pix, Nome e Cidade do usuário no `DataStore` ou `SharedPreferences` para ele não precisar redigitar toda vez que for cobrar.
 
