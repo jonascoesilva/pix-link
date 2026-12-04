@@ -25,3 +25,17 @@ Dados da seção 2.6.3 para os testes (sem necessidade de consulta externa):
 
 - Node: 14/14 testes passaram. CRC oficial `1D3D` e variante de R$ 150,50 com CRC `3950` conferidos com `binascii.crc_hqx`.
 - Playwright (360 × 800): o módulo carregado no navegador gerou o payload completo da variante com `5406150.50` e `63043950`.
+
+## Task 1.2 — Primeira revisão
+
+- Os 29 testes passaram, mas o parser cria uma chave diferente. `k: 'pix<>@example.com'` vira `pix@example.com` e `k: 'a'.repeat(77) + 'b'` é truncada para 77 caracteres. Rejeite chaves malformadas ou acima de 77 bytes e preserve as chaves aceitas exatamente como recebidas. Não aplique a sanitização de texto visual na chave de pagamento.
+- Um JSON com `n: { toString: false }` lança `TypeError: Cannot convert object to primitive value` em `parseHash`. Valide os tipos de `k`, `n` e `c` antes de qualquer coerção. Para `c`, mantenha ausência/null como cidade opcional.
+- `exp: 1e100` e `exp: ''` aceitam o link. Rejeite timestamps fora do intervalo válido de `Date` e validade explicitamente vazia. Mantenha ausência/null como opcional e preserve os formatos de data válidos da suíte.
+- Acrescente regressões para esses casos. Use as APIs nativas de Base64 e UTF-8 estrito se puder simplificar o código preservando o contrato e os testes.
+
+
+## Task 1.2 — Aprovada
+
+- Node passou nos 33 testes, com regressões de tipo, integridade da chave e expiração.
+- Playwright (360 × 800) leu o hash da URL e confirmou a decodificação UTF-8, a rejeição do hash corrompido ou expirado, a sanitização da marcação no nome e a rejeição da chave malformada.
+- O parser aceita `exp` como instante absoluto em segundos Unix, milissegundos Unix ou data em formato ISO. Campo ausente ou nulo indica link sem expiração.

@@ -36,7 +36,7 @@
 
 
 
-\- \[ ] \*\*Task 1.2: Criar leitor de URL Hash e validação de segurança (`/web/url-parser.js`)\*\*
+\- \[x] \*\*Task 1.2: Criar leitor de URL Hash e validação de segurança (`/web/url-parser.js`)\*\*
 
 &#x20; - Ler `window.location.hash` buscando `#p=<BASE64URL>`.
 
