@@ -1,3 +1,19 @@
 <resources>
     <string name="app_name">Chave Pix Valor</string>
+    <string name="tab_link_rapido">Link Rápido</string>
+    <string name="tab_minhas_chaves">Minhas Chaves</string>
+    <string name="nav_minhas_chaves">Minhas Chaves</string>
+    <string name="dialog_nova_chave">Nova chave</string>
+    <string name="dialog_editar_chave">Editar chave</string>
+    <string name="label_apelido">Apelido</string>
+    <string name="label_chave_pix">Chave Pix</string>
+    <string name="label_nome_recebedor">Nome do Recebedor</string>
+    <string name="label_cidade">Cidade</string>
+    <string name="btn_cancelar">Cancelar</string>
+    <string name="btn_salvar">Salvar</string>
+    <string name="btn_criar">Criar</string>
+    <string name="btn_excluir">Excluir</string>
+    <string name="btn_adicionar">Adicionar</string>
+    <string name="chaves_salvas">Chaves salvas</string>
+    <string name="sem_chaves">Nenhuma chave cadastrada.</string>
 </resources>

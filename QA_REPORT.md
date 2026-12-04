@@ -139,3 +139,7 @@ Dados da seção 2.6.3 para os testes (sem necessidade de consulta externa):
 ## Ajuste desktop do checkout
 
 - Playwright confirmou cartão centralizado com 440 px em 1366 × 768 e 328 px em 360 × 800, sem rolagem horizontal, falhas de rede ou erros JavaScript. Node aprovou 38 testes.
+
+## Evoluções Android e QA no Galaxy M15
+
+- Gradle aprovou os 42 testes JVM e montou o APK instalado via ADB. No aparelho, cadastrei a chave fictícia, preenchi o Link Rápido pelo chip e conferi uma cobrança de R$ 50,00. Testei cancelar e confirmar a exclusão da chave fictícia, preservando a chave existente, e alternar claro → escuro → claro.
